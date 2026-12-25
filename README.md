@@ -3,7 +3,7 @@
 Functional output regression with kernels and convoluted losses, in PyTorch.
 
 `foreg` implements the methods of
-[Functional Output Regression with Infimal Convolution: Exploring the Huber and ε-insensitive Losses](https://allambert.github.io/files/pdf/robust_for.pdf)
+[Functional Output Regression with Infimal Convolution: Exploring the Huber and ε-insensitive Losses](https://arxiv.org/abs/2206.08220)
 (Lambert, Bouche, Szabó, d'Alché-Buc, ICML 2022). It learns functions
 `h: X → L²[Θ]` in a vector-valued RKHS with a decomposable kernel
 `k_X(x, x') T_{k_Θ}`, with losses that promote:
