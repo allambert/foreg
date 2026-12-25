@@ -25,7 +25,8 @@ dev = [
     "ruff>=0.12.1",
     "pytest>=7.1.2",
     "tensorboard>=2.15.0",
-    "ipykernel >= 6.30.1"
+    "ipykernel >= 6.30.1",
+    "pytest-cov>=7.1.0",
 ]
 
 # Development environment only (not part of the published package metadata):
@@ -41,6 +42,14 @@ explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["foreg"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/foreg"]

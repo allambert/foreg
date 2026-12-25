@@ -108,3 +108,11 @@ def test_dual_exponents():
     assert EpsilonInsensitive(1.0, p=2).q == 2
     assert EpsilonInsensitive(1.0, p=math.inf).q == 1
     assert Square().q is None
+
+
+def test_square_dual_is_unconstrained():
+    """``g* = 0``: the prox is the identity and the penalty vanishes."""
+    A = torch.randn(5, 4, dtype=torch.float64)
+    square = Square()
+    assert torch.equal(square.prox(A, 0.1, 2.0, 3.0), A)
+    assert square.dual_penalty(A, 2.0) == 0
