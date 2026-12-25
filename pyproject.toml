@@ -1,0 +1,62 @@
+[project]
+name = "foreg"
+version = "0.0.1"
+description = "Functional output regression with kernels"
+readme = "README.md"
+authors = [{ name = "Alex Lambert", email = "tech.alambert@protonmail.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.8",
+]
+
+[project.optional-dependencies]
+examples = [
+    "matplotlib>=3.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.2.0",
+    "ruff>=0.12.1",
+    "pytest>=7.1.2",
+    "tensorboard>=2.15.0",
+    "ipykernel >= 6.30.1"
+]
+
+# Development environment only (not part of the published package metadata):
+# on Linux and Windows, use CPU-only torch wheels so that `uv sync` and CI do
+# not download the CUDA libraries. macOS wheels come from PyPI.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foreg"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["I"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder",
+]
