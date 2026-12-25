@@ -77,3 +77,22 @@ def test_type2_intensity_bounds_mixture(Y, thetas):
         Y, 1.0, thetas, [1.0], intensity=0.0, seed=0
     )
     assert torch.all(Y_bad == 0)
+
+
+@pytest.mark.parametrize("kind", [1, 2, 3])
+@pytest.mark.parametrize("tau", [-0.1, 1.5])
+def test_invalid_tau(kind, tau, Y, thetas):
+    with pytest.raises(ValueError, match="tau"):
+        _corrupt_all(kind, Y, thetas, tau=tau)
+
+
+@pytest.mark.parametrize("xi", [-0.1, 1.5])
+def test_type3_invalid_xi(xi, Y):
+    with pytest.raises(ValueError, match="xi"):
+        add_type3_outliers(Y, 0.3, xi=xi)
+
+
+@pytest.mark.parametrize("kind", [1, 2, 3])
+def test_without_seed(kind, Y, thetas):
+    Y_bad, idx = _corrupt_all(kind, Y, thetas, tau=0.3, seed=None)
+    assert Y_bad.shape == Y.shape and len(idx) == 12

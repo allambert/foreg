@@ -295,3 +295,19 @@ def test_sample_with_redraw():
     assert not torch.allclose(gen.gp_input, old_atoms)
     assert X.shape == (5, 30)
     assert Y.shape == (5, 30)
+
+
+def test_cholesky_failure_is_raised(monkeypatch):
+    """After exhausting its regularization retries, the LinAlgError
+    propagates."""
+    calls = []
+
+    def failing_cholesky(A):
+        calls.append(A)
+        raise torch.linalg.LinAlgError("not positive definite")
+
+    monkeypatch.setattr(torch.linalg, "cholesky", failing_cholesky)
+    gen = SyntheticGPMixture(1, [1.0], [1.0])
+    with pytest.raises(torch.linalg.LinAlgError):
+        gen.draw_gp_atoms(torch.linspace(0, 1, 10), seed=0)
+    assert len(calls) == 10

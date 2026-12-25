@@ -115,6 +115,7 @@ def test_square_closed_form_is_stationary(data, representation):
 @pytest.mark.parametrize(
     "loss",
     [
+        Square(),
         Huber(1e6, p=2),
         Huber(1e6, p=1),
         EpsilonInsensitive(0.0, p=2),
@@ -125,7 +126,7 @@ def test_square_closed_form_is_stationary(data, representation):
 def test_solver_reaches_square_loss_limit(data, loss, representation):
     """With a void constraint or penalty, the solver started from zero must
     find the closed-form square-loss solution."""
-    if loss.q != 2 and isinstance(representation, Eigen):
+    if loss.q not in (None, 2) and isinstance(representation, Eigen):
         pytest.skip("Eigen only supports q = 2")
     X, Y, _, _, thetas = data
     problem = make_model(Square(), representation).fit(X, Y, thetas).problem_
@@ -264,3 +265,23 @@ def test_input_validation(data):
         make_model(Square()).fit(X[:-1], Y, thetas)
     with pytest.raises(RuntimeError):
         make_model(Square()).predict(X)
+    with pytest.raises(RuntimeError):
+        make_model(Square()).sparsity_
+    with pytest.raises(ValueError, match="lbda"):
+        make_model(Square()).set_params(lbda=0.0).fit(X, Y, thetas)
+
+
+def test_eigen_validation(data):
+    X, Y, *_ = data
+    with pytest.raises(ValueError, match="positive"):
+        Eigen(0)
+    with pytest.raises(ValueError, match="exceeds"):
+        make_model(Square(), Eigen(Y.shape[1] + 1)).fit(X, Y, _thetas(data))
+
+
+def test_repr():
+    model = make_model(Huber(0.1, p=1), Eigen(5))
+    assert repr(model) == (
+        "FunctionalOutputRegressor(loss=Huber(kappa=0.1, p=1), "
+        "lbda=0.001, representation=Eigen(n_eig=5))"
+    )
