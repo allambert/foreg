@@ -160,7 +160,7 @@ class SyntheticGPMixture:
         # Cholesky decomposition for sampling with progressive regularization
         max_tries = 10
         L = None
-        for i in range(max_tries):
+        for i in range(max_tries):  # pragma: no branch (last try raises)
             try:
                 L = torch.linalg.cholesky(cov_matrix)
                 break

@@ -1,5 +1,7 @@
 # foreg
 
+[![codecov](https://codecov.io/gh/allambert/foreg/graph/badge.svg)](https://codecov.io/gh/allambert/foreg)
+
 Functional output regression with kernels and convoluted losses, in PyTorch.
 
 `foreg` implements the methods of

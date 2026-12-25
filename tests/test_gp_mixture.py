@@ -311,3 +311,10 @@ def test_cholesky_failure_is_raised(monkeypatch):
     with pytest.raises(torch.linalg.LinAlgError):
         gen.draw_gp_atoms(torch.linspace(0, 1, 10), seed=0)
     assert len(calls) == 10
+
+
+def test_without_seeds():
+    gen = SyntheticGPMixture(2, [1.0, 2.0], [1.0, 2.0])
+    gen.draw_gp_atoms(torch.linspace(0, 1, 10))
+    X, Y = gen.sample(3)
+    assert X.shape == Y.shape == (3, 10)
